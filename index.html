@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마음의 사계절 문학 글귀 처방전</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --color-bg-start: #4a3b32;
+      --color-bg-end: #2c251e;
+      --color-primary: #8c4f2b;
+      --color-secondary: #b87d4b;
+      --color-accent: #a63a2b;
+      --color-text-light: #f4eae1;
+      --color-text-dark: #3d312a;
+      --color-paper: #fdfbf7;
+      --font-main: 'Nanum Pen Script', 'Pretendard', sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-main);
+      letter-spacing: 0.03em;
+
+    }
+    .header__logo { font-size: 1.8rem; }
+    .nav__button { font-size: 1.4rem; }
+    .tree-card__title { font-size: 1.6rem; }
+    .tree-card__sub { font-size: 1.2rem; }
+    .emotion-btn { font-size: 1.4rem; font-weight: bold; }
+    .vending-machine__title { font-size: 2.8rem; }
+    .action-btn { font-size: 1.7rem; }
+    .receipt h3 { font-size: 1.6rem; }
+    .receipt p { font-size: 1.3rem; }
+    .receipt__text { font-size: 1.6rem; line-height: 1.4; }
+    .receipt__save-btn { font-size: 1.3rem; }
+    .bookmark-card__tag { font-size: 1.1rem; }
+
+    body {
+      background: linear-gradient(135deg, var(--color-bg-start) 0%, var(--color-bg-end) 100%);
+      background-attachment: fixed;
+      font-family: var(--font-main);
+      color: var(--color-text-light);
+      line-height: 1.6;
+      transition: background 1s ease, color 0.5s ease;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+      background-size: 30px 30px;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      background-color: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header__container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.2rem 2rem;
+    }
+
+    .header__logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--color-text-light);
+    }
+
+    .nav__list {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    .nav__button {
+      background: none;
+      border: none;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.6);
+      cursor: pointer;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .nav__button:hover, .nav__button--active {
+      color: var(--color-text-light);
+      border-bottom: 2px solid var(--color-text-light);
+    }
+
+    .main {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section--active {
+      display: block;
+    }
+
+    .tree-selector {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .tree-card {
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 2rem 1rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .tree-card:hover {
+      transform: translateY(-5px);
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .tree-card.is-active {
+      background-color: var(--color-paper);
+      color: var(--color-text-dark);
+      border-color: var(--color-text-light);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      transform: scale(1.03);
+    }
+
+    .tree-card__icon {
+      font-size: 3rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .tree-card__title {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .tree-card__sub {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin-top: 0.3rem;
+    }
+
+    .emotion-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .emotion-btn {
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 1.2rem 0.5rem;
+      font-size: 1rem;
+      color: var(--color-text-light);
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: all 0.3s ease;
+    }
+
+    .emotion-btn:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .emotion-btn.is-active {
+      background-color: var(--color-primary);
+      border-color: var(--color-secondary);
+      box-shadow: 0 0 15px rgba(255,255,255,0.2);
+      transform: scale(1.05);
+    }
+
+    .vending-machine {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .vending-machine__title {
+      font-size: 2.2rem;
+      margin-bottom: 2rem;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .action-btn {
+      background: var(--color-paper);
+      color: var(--color-text-dark);
+      border: none;
+      padding: 1.2rem 4rem;
+      font-size: 1.25rem;
+      font-weight: bold;
+      border-radius: 35px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255,255,255,0.2);
+    }
+
+    .receipt-container {
+      margin-top: 3rem;
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .receipt-container--open {
+      max-height: 1200px;
+    }
+
+    .receipt {
+      background-color: var(--color-paper);
+      color: var(--color-text-dark);
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 2.5rem;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+      border-left: 1px dashed #b5ad9e;
+      border-right: 1px dashed #b5ad9e;
+      text-align: left;
+      position: relative;
+    }
+
+    .receipt::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background-image: linear-gradient(-45deg, #222 5px, transparent 0), 
+  linear-gradient(45deg, #222 5px, transparent 0);
+  background-size: 10px 10px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+
+    .receipt__divider {
+      border-top: 1px dashed #7a7062;
+      margin: 1.2rem 0;
+    }
+
+    .receipt__text {
+      font-size: 1.1rem;
+      font-style: italic;
+      margin: 1.8rem 0;
+      white-space: pre-line;
+      color: #1a130f;
+      font-weight: 500;
+    }
+
+    .receipt__cta {
+      display: inline-block;
+      margin-top: 1rem;
+      color: #a63a2b;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .receipt__save-btn {
+      margin-top: 1.5rem;
+      background-color: var(--color-text-dark);
+      color: var(--color-paper);
+      border: none;
+      padding: 0.8rem 1rem;
+      cursor: pointer;
+      width: 100%;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .library__title {
+      margin-bottom: 2rem;
+      font-size: 2rem;
+    }
+
+    .bookmark-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .bookmark-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--color-text-dark);
+      padding: 1.8rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      border-top: 5px solid #a63a2b;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .bookmark-card__tag {
+      display: inline-block;
+      background: #f4eae1;
+      color: #8c4f2b;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.85rem;
+      font-weight: bold;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+
+    .bookmark-card__delete {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      color: #bbb;
+      cursor: pointer;
+      font-size: 1.5rem;
+    }
+
+    @media (max-width: 950px) {
+      .tree-selector { grid-template-columns: repeat(2, 1fr); }
+      .emotion-grid { grid-template-columns: repeat(3, 1fr); }
+      .bookmark-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .emotion-grid { grid-template-columns: repeat(2, 1fr); }
+      .bookmark-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header__container">
+      <div class="header__logo">🫀 계절마다 변하는 우리의 마음</div>
+      <nav>
+        <ul class="nav__list">
+          <li><button class="nav__button nav__button--active" data-target="vending-view">문장 처방</button></li>
+          <li><button class="nav__button" data-target="library-view">사색의 서재</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <section id="vending-view" class="view-section view-section--active">
+      <div class="vending-machine">
+        <h1 class="vending-machine__title">계절이 변화할 때마다 당신의 마음은 어떤가요?</h1>
+        <div class="tree-selector">
+          <div class="tree-card is-active" data-season="spring">
+            <span class="tree-card__icon">🌸</span>
+            <span class="tree-card__title">봄</span>
+            <p class="tree-card__sub">희망의 나무</p>
+          </div>
+          <div class="tree-card" data-season="summer">
+            <span class="tree-card__icon">☀️</span>
+            <span class="tree-card__title">여름</span>
+            <p class="tree-card__sub">열정의 나무</p>
+          </div>
+          <div class="tree-card" data-season="autumn">
+            <span class="tree-card__icon">🍁</span>
+            <span class="tree-card__title">가을</span>
+            <p class="tree-card__sub">쓸쓸함의 나무</p>
+          </div>
+          <div class="tree-card" data-season="winter">
+            <span class="tree-card__icon">❄️</span>
+            <span class="tree-card__title">겨울</span>
+            <p class="tree-card__sub">외로움의 나무</p>
+          </div>
+        </div>
+        <div class="emotion-grid" id="emotion-grid-target"></div>
+
+        <button class="action-btn" id="print-btn">나의 처방전 뽑기</button>
+        <div class="receipt-container" id="receipt-container">
+          <article class="receipt">
+            <h3>[ 사계절 문학 처방전 ]</h3>
+            <div class="receipt__divider"></div>
+            <p>처방 일시: <span id="receipt-date"></span></p>
+            <p>계절: <span id="receipt-season"></span></p>
+            <p>선택한 감정: <span id="receipt-emotion"></span></p>
+            <div class="receipt__divider"></div>
+            <p class="receipt__text" id="receipt-text"></p>
+            <p id="receipt-info"></p>
+            <div class="receipt__divider"></div>
+            <p>💊 <strong>[오늘의 사색 도서 처방]</strong></p>
+            <p id="receipt-brand-msg">당신의 마음 계절에 온기를 채워줄 도서입니다.</p>
+            <a href="#" class="receipt__cta" id="receipt-book-link" target="_blank">도서 정보 확인 및 구매 ↗</a>
+            <div class="receipt__divider"></div>
+            <button class="receipt__save-btn" id="save-btn">🔖 이 사색의 문장 서재에 저장하기</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="library-view" class="view-section">
+      <h2 class="library__title">나의 사색 서재 책갈피</h2>
+      <div class="bookmark-grid" id="bookmark-grid"></div>
+    </section>
+  </main>
+
+  <script>
+const seasonThemes = {
+  spring: { start: "#D8F3DC", end: "#FFB5A7", primary: "#A3E635", secondary: "#F4978E", textLight: "#2D6A4F" },
+  summer: { start: "#FF6B35", end: "#00BFFF", primary: "#FF5A1F", secondary: "#48CAE4", textLight: "#FFF5F0" },
+  autumn: { start: "#D6CCC2", end: "#3D2E24", primary: "#8A6A56", secondary: "#E3D5CA", textLight: "#F5EBE0" },
+  winter: { start: "#A9D6E5", end: "#FFFFFF", primary: "#014F86", secondary: "#E2EAFC", textLight: "#012A4A" }
+};
+
+const mockBookDatabase = {
+  joy: { season: "spring", sName: "봄 (희망)", name: "기쁨", text: "행복은 기쁨의 강도가 아니라 빈도다. 큰 행복 한 번보다 작은 기쁨 여러 번이 삶을 지탱한다.", info: "- 서은국, <행복의 기원>", url: "https://search.kyobobook.co.kr/search?keyword=행복의기원" },
+  courage: { season: "spring", sName: "봄 (희망)", name: "용기", text: "낙엽을 떨구어야만 내년 봄 새로운 잎을 틔울 수 있다. 그러니 두려워 말고 잎을 떨구어라.", info: "- 박완서, <그 많던 싱아는 누가 다 먹었을까>", url: "https://search.kyobobook.co.kr/search?keyword=그많던싱아" },
+  peace: { season: "spring", sName: "봄 (희망)", name: "평온", text: "마음의 호수가 고요할 때 비로소 주변의 푸른 산과 하늘이 그대로 비친다.", info: "- 틱낫한, <화>", url: "https://search.kyobobook.co.kr/search?keyword=틱낫한" },
+  expectation: { season: "spring", sName: "봄 (희망)", name: "기대", text: "네가 오후 네 시에 온다면 나는 세 시부터 행복해지기 시작할 거야.", info: "- 생텍쥐페리, <어린왕자>", url: "https://search.kyobobook.co.kr/search?keyword=어린왕자" },
+  happy: { season: "spring", sName: "봄 (희망)", name: "행복", text: "자세히 보아야 예쁘다. 오래 보아야 사랑스럽다. 너도 그렇다.", info: "- 나태주, <꽃을 보듯 너를 본다>", url: "https://search.kyobobook.co.kr/search?keyword=꽃을보듯너를본다" },
+  dream: { season: "spring", sName: "봄 (희망)", name: "꿈", text: "별을 노래하는 마음으로 모든 죽어가는 것을 사랑해야지. 그리고 나한테 주어진 길을 걸어가야겠다.", info: "- 윤동주, <하늘과 바람과 별과 시>", url: "https://search.kyobobook.co.kr/search?keyword=윤동주" },
+  life: { season: "spring", sName: "봄 (희망)", name: "생명", text: "풀잎마다 가득 차오르는 이슬을 보아라. 생명은 이토록 소리 없이, 그러나 찬란하게 깨어난다.", info: "- 정현종, <섬>", url: "https://search.kyobobook.co.kr/search?keyword=정현종" },
+  ecstasy: { season: "summer", sName: "여름 (열정)", name: "희열", text: "내 가슴 속 폭풍 같은 열정은 온 세상을 뒤흔들 만큼 뜨겁게 요동친다.", info: "- 니체, <짜라투스트라는 이렇게 말했다>", url: "https://search.kyobobook.co.kr/search?keyword=니체" },
+  love: { season: "summer", sName: "여름 (열정)", name: "사랑", text: "누군가를 사랑한다는 것은 내 삶의 중심을 기꺼이 그 사람에게 내어주는 일이다.", info: "- 알랭 드 보통, <왜 나는 너를 사랑하는가>", url: "https://search.kyobobook.co.kr/search?keyword=왜나는너를사랑하는가" },
+  affection: { season: "summer", sName: "여름 (열정)", name: "애정", text: "다정한 마음들이 모여 세상을 구원한다. 냉소 가득한 세상에 다정함을 잃지 마라.", info: "- 최은영, <쇼코의 미소>", url: "https://search.kyobobook.co.kr/search?keyword=쇼코의미소" },
+  excitement: { season: "summer", sName: "여름 (열정)", name: "흥분", text: "새로운 모험을 앞둔 심장의 고동 소리는 인생이 살아있음을 증명하는 가장 선명한 신호다.", info: "- 헤르만 헤세, <데미안>", url: "https://search.kyobobook.co.kr/search?keyword=데미안" },
+  focus: { season: "summer", sName: "여름 (열정)", name: "집중", text: "오직 현재 이 순간에 너의 모든 영혼을 쏟아부어라. 과거도 미래도 지금 이 순간을 당해내지 못한다.", info: "- 마르쿠스 아우렐리우스, <명상록>", url: "https://search.kyobobook.co.kr/search?keyword=명상록" },
+  immersion: { season: "summer", sName: "여름 (열정)", name: "몰입", text: "책 속으로 완전히 침잠하는 순간, 방 안의 벽은 사라지고 우주 전체가 내 서재가 된다.", info: "- 정여울, <마음의 서재>", url: "https://search.kyobobook.co.kr/search?keyword=마음의서재" },
+  curiosity: { season: "summer", sName: "여름 (열정)", name: "호기심", text: "질문을 멈추지 않는 한 영혼은 늙지 않는다. 세상의 낯선 틈새를 향해 끊임없이 눈을 반짝여라.", info: "- 유시민, <문과 남자의 과학 공부>", url: "https://search.kyobobook.co.kr/search?keyword=유시민" },
+  solitude: { season: "autumn", sName: "가을 (쓸쓸함)", name: "고독", text: "고독은 이 세상에서 가장 귀한 지혜를 짜내는 베틀이다. 홀로 걷는 가을 숲길을 두려워 마라.", info: "- 헨리 데이비드 소로우, <월든>", url: "https://search.kyobobook.co.kr/search?keyword=월든" },
+  emptiness: { season: "autumn", sName: "가을 (쓸쓸함)", name: "허전함", text: "가을 하늘이 저토록 파랗고 높은 까닭은 비워냈기 때문이다. 비어있음은 채울 수 있는 기회다.", info: "- 김재진, <비어있는 중심>", url: "https://search.kyobobook.co.kr/search?keyword=비어있는중심" },
+  quietness: { season: "autumn", sName: "가을 (쓸쓸함)", name: "적적함", text: "따뜻한 차 한 잔과 아날로그 책장 넘기는 소리만이 방 안을 가득 채우는 적적함이 좋다.", info: "- 임경선, <태도에 관하여>", url: "https://search.kyobobook.co.kr/search?keyword=태도에관하여" },
+  miserable: { season: "autumn", sName: "가을 (쓸쓸함)", name: "처량함", text: "초라해진 기분이 드는 날엔 기억하라. 계절의 끝에서 낙엽을 모두 떨군 나무도 뿌리는 자란다.", info: "- 김난도, <아프니까 청춘이다>", url: "https://search.kyobobook.co.kr/search?keyword=아프니까청춘이다" },
+  regret: { season: "autumn", sName: "가을 (쓸쓸함)", name: "후회", text: "이미 흘러간 강물로 물레방아를 돌릴 순 없다. 그러나 내일 흘러올 강물을 맞이할 순 있지.", info: "- 신영복, <감옥으로부터의 사색>", url: "https://search.kyobobook.co.kr/search?keyword=감옥으로부터의사색" },
+  sadness: { season: "autumn", sName: "가을 (쓸쓸함)", name: "슬픔", text: "눈물은 눈을 깨끗하게 씻어내어 세상을 더 맑고 투명하게 바라볼 수 있도록 도와주는 영혼의 샘물이다.", info: "- 찰리 맥커시, <소년과 두더지와 여우와 말>", url: "https://search.kyobobook.co.kr/search?keyword=소년과두더지" },
+  fear: { season: "autumn", sName: "가을 (쓸쓸함)", name: "두려움", text: "두려움은 그림자와 같다. 빛이 가까이 올수록 그림자는 거대해지지만 결코 실체가 될 수 없다.", info: "- 무라카미 하루키, <1Q84>", url: "https://search.kyobobook.co.kr/search?keyword=1Q84" },
+  blank: { season: "winter", sName: "겨울 (외로움)", name: "공허함", text: "바람이 불어 나를 흔들 때, 내 안이 텅 비어있음을 깨닫는다. 비어있기에 나는 시를 쓴다.", info: "- 기형도, <입 속의 검은 잎>", url: "https://search.kyobobook.co.kr/search?keyword=기형도" },
+  alienation: { season: "winter", sName: "겨울 (외로움)", name: "소외감", text: "세상의 한가운데 혼자 남겨진 듯한 기분이 들 때, 책은 가장 평등하고 다정한 친구가 된다.", info: "- 법정 스님, <오두막 편지>", url: "https://search.kyobobook.co.kr/search?keyword=오두막편지" },
+  regretful: { season: "winter", sName: "겨울 (외로움)", name: "안타까움", text: "손을 뻗었으나 닿지 못했던 것들에 대한 안타까움이 눈처럼 쌓여 마음에 얼어붙는다.", info: "- 한강, <작별하지 않는다>", url: "https://search.kyobobook.co.kr/search?keyword=한강" },
+  sigh: { season: "winter", sName: "겨울 (외로움)", name: "탄식", text: "깊은 한숨 뒤에 찾아오는 침묵 속에서, 내 영혼의 가장 깊은 외침을 비로소 마주하게 된다.", info: "- 조세희, <난장이가 쏘아올린 작은 공>", url: "https://search.kyobobook.co.kr/search?keyword=난장이가쏘아올린작은공" },
+  disconnection: { season: "winter", sName: "겨울 (외로움)", name: "단절", text: "세상과의 연결을 끊고 혼자만의 동굴로 들어가는 겨울, 그것은 내면이 단단해지는 성소이다.", info: "- 장영희, <내 생애 단 한번>", url: "https://search.kyobobook.co.kr/search?keyword=내생애단한번" },
+  anger: { season: "winter", sName: "겨울 (외로움)", name: "분노", text: "타오르는 분노의 불길 아래에는 상처받고 꽁꽁 얼어붙은 아주 연약한 아이가 숨어있다.", info: "- 김신회, <보노보노처럼 살다니 다행이야>", url: "https://search.kyobobook.co.kr/search?keyword=보노보노처럼" }
+};
+
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playClickSound() {
+  const osc = audioCtx.createOscillator();
+  const gainNode = audioCtx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.08);
+  gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+  gainNode.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+  osc.connect(gainNode);
+  gainNode.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + 0.08);
+}
+
+let printSoundInterval;
+function startPrintingSound() {
+  printSoundInterval = setInterval(() => {
+    const bufferSize = audioCtx.sampleRate * 0.04;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buffer;
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 1200;
+    const gainNode = audioCtx.createGain();
+    gainNode.gain.value = 0.08;
+    noise.connect(filter);
+    filter.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    noise.start();
+  }, 60);
+}
+function stopPrintingSound() { clearInterval(printSoundInterval); }
+function playDeleteSound() {
+  const osc = audioCtx.createOscillator();
+  const gainNode = audioCtx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+  osc.frequency.linearRampToValueAtTime(200, audioCtx.currentTime + 0.15);
+  gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
+  gainNode.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+  osc.connect(gainNode);
+  gainNode.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + 0.15);
+
+}
+
+let currentSeason = 'spring'; 
+let selectedEmotion = null;
+let currentFetchedData = null;
+
+const gridTarget = document.getElementById('emotion-grid-target');
+const treeCards = document.querySelectorAll('.tree-card');
+const printBtn = document.getElementById('print-btn');
+const receiptContainer = document.getElementById('receipt-container');
+const saveBtn = document.getElementById('save-btn');
+const bookmarkGrid = document.getElementById('bookmark-grid');
+const navButtons = document.querySelectorAll('.nav__button');
+const viewSections = document.querySelectorAll('.view-section');
+
+function renderSeasonEmotions(season) {
+  gridTarget.innerHTML = '';
+  selectedEmotion = null;
+
+  for (const [key, value] of Object.entries(mockBookDatabase)) {
+    if (value.season === season) {
+      const btn = document.createElement('button');
+      btn.className = 'emotion-btn';
+      btn.dataset.emotion = key;
+      btn.textContent = value.name;
+
+      btn.addEventListener('click', () => {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        playClickSound();
+        document.querySelectorAll('.emotion-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        selectedEmotion = key;
+      });
+
+      gridTarget.appendChild(btn);
+    }
+  }
+}
+
+treeCards.forEach(card => {
+  card.addEventListener('click', () => {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    playClickSound();
+    treeCards.forEach(t => t.classList.remove('is-active'));
+    card.classList.add('is-active');
+    const season = card.dataset.season;
+    currentSeason = season;
+    const theme = seasonThemes[season];
+    document.documentElement.style.setProperty('--color-bg-start', theme.start);
+    document.documentElement.style.setProperty('--color-bg-end', theme.end);
+    document.documentElement.style.setProperty('--color-primary', theme.primary);
+    document.documentElement.style.setProperty('--color-secondary', theme.secondary);
+    document.documentElement.style.setProperty('--color-text-light', theme.textLight);
+    renderSeasonEmotions(season);
+    receiptContainer.classList.remove('receipt-container--open');
+    currentFetchedData = null; 
+  });
+});
+
+navButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    playClickSound();
+    navButtons.forEach(b => b.classList.remove('nav__button--active'));
+    viewSections.forEach(s => s.classList.remove('view-section--active'));
+    btn.classList.add('nav__button--active');
+    document.getElementById(btn.dataset.target).classList.add('view-section--active');
+    if(btn.dataset.target === 'library-view') renderBookmarks();
+  });
+});
+
+printBtn.addEventListener('click', async () => {
+  if (!selectedEmotion) {
+    alert("계절 가지 아래 생성된 감정을 선택해 주세요!");
+    return;
+  }
+
+  try {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    playClickSound();
+
+    printBtn.textContent = "계절 처방 영수증 인쇄 중...";
+    printBtn.disabled = true;
+    receiptContainer.classList.remove('receipt-container--open');
+
+    startPrintingSound();
+    await new Promise(resolve => setTimeout(resolve, 1500)); 
+
+    const data = mockBookDatabase[selectedEmotion];
+    currentFetchedData = { emotion: selectedEmotion, ...data };
+    document.getElementById('receipt-date').textContent = new Date().toLocaleDateString();
+    document.getElementById('receipt-season').textContent = data.sName;
+    document.getElementById('receipt-emotion').textContent = `#${data.name}`;
+    document.getElementById('receipt-text').textContent = `"${data.text}"`;
+    document.getElementById('receipt-info').textContent = data.info;
+    document.getElementById('receipt-book-link').href = data.url;
+
+    stopPrintingSound();
+    receiptContainer.classList.add('receipt-container--open');
+  } catch (error) {
+    stopPrintingSound();
+    alert("처방 출력 에러가 발생했습니다.");
+  } finally {
+    printBtn.textContent = "바스락 영수증 뽑기";
+    printBtn.disabled = false;
+  }
+});
+
+if (saveBtn) {
+  saveBtn.addEventListener('click', () => {
+    if (!currentFetchedData) {
+      alert("먼저 처방 영수증을 발행해 주세요.");
+      return;
+    }
+
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    playClickSound();
+    let bookmarks = JSON.parse(localStorage.getItem('season_bookmarks')) || [];
+    if (bookmarks.some(b => b.text === currentFetchedData.text)) {
+      alert("이미 사색의 서재에 보관해둔 문장입니다.");
+      return;
+    }
+    bookmarks.push({
+      id: Date.now(),
+      seasonName: currentFetchedData.sName,
+      emotionText: currentFetchedData.name,
+      text: currentFetchedData.text,
+      info: currentFetchedData.info,
+      url: currentFetchedData.url
+    });
+    localStorage.setItem('season_bookmarks', JSON.stringify(bookmarks));
+    alert("내 사색의 서재에 책갈피를 성공적으로 보관했습니다! 상단 탭에서 확인해 보세요.");
+  });
+}
+
+function renderBookmarks() {
+  if (!bookmarkGrid) return;
+  bookmarkGrid.innerHTML = '';
+  const bookmarks = JSON.parse(localStorage.getItem('season_bookmarks')) || [];
+  if (bookmarks.length === 0) {
+    bookmarkGrid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:var(--color-text-light); padding: 4rem 0; opacity: 0.7;">서재가 깨끗하게 비어있습니다. 마음의 계절을 저장해 보세요.</p>`;
+    return;
+  }
+
+  bookmarks.forEach(bookmark => {
+    const card = document.createElement('article');
+    card.className = 'bookmark-card';
+    card.innerHTML = `
+      <span class="bookmark-card__tag">${bookmark.seasonName} · ${bookmark.emotionText}</span>
+      <button class="bookmark-card__delete" onclick="deleteBookmark(${bookmark.id})">&times;</button>
+      <p style="font-weight: 600; font-style: italic; margin-bottom: 1rem; color:#1a130f;">"${bookmark.text}"</p>
+      <p style="font-size: 0.9rem; color:#5c4d43; margin-bottom: 1.2rem;">${bookmark.info}</p>
+      <a href="${bookmark.url}" target="_blank" style="color:#8c4f2b; font-size:0.9rem; text-decoration:none; font-weight:bold;">책 속으로 들어가기 ↗</a>
+    `;
+    bookmarkGrid.appendChild(card);
+  });
+
+}
+
+window.deleteBookmark = function(id) {
+  if (!confirm("이 사색의 흔적을 비워내시겠습니까?")) return;
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  playDeleteSound();
+  let bookmarks = JSON.parse(localStorage.getItem('season_bookmarks')) || [];
+  bookmarks = bookmarks.filter(b => b.id !== id);
+  localStorage.setItem('season_bookmarks', JSON.stringify(bookmarks));
+  renderBookmarks();
+};
+
+(function initApp() {
+  window.addEventListener('DOMContentLoaded', () => {
+    const defaultTheme = seasonThemes['spring'];
+    document.documentElement.style.setProperty('--color-bg-start', defaultTheme.start);
+    document.documentElement.style.setProperty('--color-bg-end', defaultTheme.end);
+    document.documentElement.style.setProperty('--color-primary', defaultTheme.primary);
+    document.documentElement.style.setProperty('--color-secondary', defaultTheme.secondary);
+    document.documentElement.style.setProperty('--color-text-light', defaultTheme.textLight);
+    renderSeasonEmotions('spring');
+  });
+})();
+</script>
+</body>
+</html>
